@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amistad</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:radial-gradient(circle at top,#2b1d0e,#000000);
+    font-family:'Georgia',serif;
+    overflow:hidden;
+}
+
+.contenedor{
+    perspective:2000px;
+}
+
+.tarjeta{
+    width:380px;
+    height:580px;
+    border-radius:25px;
+    background:linear-gradient(145deg,#3a2c12,#1a1206);
+    box-shadow:0 40px 80px rgba(0,0,0,.8),
+               inset 0 0 60px rgba(255,215,0,.15);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#f8e7b9;
+    padding:30px;
+    transform-style:preserve-3d;
+    transition:transform .1s ease;
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(255,215,0,.4);
+}
+
+.brillo{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:25px;
+    background:radial-gradient(circle at var(--x) var(--y),
+              rgba(255,215,0,.4),transparent 40%);
+    pointer-events:none;
+}
+
+.titulo{
+    font-size:28px;
+    letter-spacing:2px;
+    transform:translateZ(80px);
+}
+
+.rosas{
+    font-size:85px;
+    transform:translateZ(100px);
+    animation:latido 2s infinite;
+}
+
+p{
+    margin-top:15px;
+    font-size:18px;
+    line-height:1.6;
+    transform:translateZ(60px);
+}
+
+.botones{
+    margin-top:20px;
+    transform:translateZ(90px);
+}
+
+button{
+    margin:6px;
+    padding:8px 16px;
+    border-radius:20px;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    background:linear-gradient(to right,#d4af37,#ffd700);
+    color:#000;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px gold;
+}
+
+.mensajeExtra{
+    margin-top:15px;
+    opacity:0;
+    transition:.6s;
+    transform:translateZ(70px);
+}
+
+@keyframes latido{
+    0%{transform:translateZ(100px) scale(1);}
+    50%{transform:translateZ(100px) scale(1.15);}
+    100%{transform:translateZ(100px) scale(1);}
+}
+
+.petalo{
+    position:absolute;
+    font-size:22px;
+    animation:caer linear forwards;
+}
+
+@keyframes caer{
+    from{transform:translateY(-10vh) rotate(0);}
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+<div class="tarjeta" id="tarjeta">
+<div class="brillo"></div>
+
+<div class="rosas">🌹🌹</div>
+
+<div class="titulo">💛 Yesica 💛</div>
+
+<p>
+Lo hise para ti por el dia de la amistad,<br>
+un detallito especial espero que te guste .<br>
+
+</p>
+
+<div class="botones">
+<button onclick="mensaje()">💌 Mensaje</button>
+<button onclick="lluvia()">🌹 Rosas</button>
+<button onclick="musica()">🎵 Música</button>
+</div>
+
+<div class="mensajeExtra" id="extra"></div>
+
+<audio id="audio" loop>
+<source src="loco.mp4" type="audio/mp4">
+</audio>
+
+</div>
+</div>
+
+<script>
+const tarjeta=document.getElementById("tarjeta");
+const extra=document.getElementById("extra");
+const audio=document.getElementById("audio");
+
+tarjeta.addEventListener("mousemove",(e)=>{
+const rect=tarjeta.getBoundingClientRect();
+const x=e.clientX-rect.left;
+const y=e.clientY-rect.top;
+
+const rotateX=((y/rect.height)-0.5)*35;
+const rotateY=((x/rect.width)-0.5)*35;
+
+tarjeta.style.transform=`rotateX(${-rotateX}deg) rotateY(${rotateY}deg)`;
+tarjeta.style.setProperty('--x',x+'px');
+tarjeta.style.setProperty('--y',y+'px');
+});
+
+tarjeta.addEventListener("mouseleave",()=>{
+tarjeta.style.transform="rotateX(0) rotateY(0)";
+});
+
+function mensaje(){
+extra.style.opacity=1;
+extra.innerHTML="Yessi espero verte pronto y que no se acabe la amistad 🌹";
+}
+
+function lluvia(){
+for(let i=0;i<25;i++){
+let petalo=document.createElement("div");
+petalo.classList.add("petalo");
+petalo.innerHTML="🌹";
+petalo.style.left=Math.random()*100+"vw";
+petalo.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(petalo);
+setTimeout(()=>petalo.remove(),6000);
+}
+}
+
+function musica(){
+audio.play();
+}
+</script>
+
+</body>
+</html>
